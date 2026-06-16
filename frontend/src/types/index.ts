@@ -22,6 +22,7 @@ export interface Mood {
   id: number;
   user_id: number;
   mood_level: number;
+  energy_level: number;
   mood_tags: MoodTag[];
   note?: string | null;
   record_date: string;
@@ -30,6 +31,7 @@ export interface Mood {
 
 export interface MoodPayload {
   mood_level: number;
+  energy_level: number;
   mood_tags: MoodTag[];
   note?: string;
   record_date: string;
@@ -38,6 +40,7 @@ export interface MoodPayload {
 export interface MoodTrendPoint {
   date: string;
   mood_level: number;
+  energy_level: number;
   dominant_tag: MoodTag | string;
 }
 

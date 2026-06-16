@@ -8,6 +8,7 @@ from src.constants.mood import MoodTag
 
 class MoodBase(BaseModel):
     mood_level: int = Field(ge=1, le=10)
+    energy_level: int = Field(ge=1, le=10, default=5)
     mood_tags: list[str]
     note: str | None = None
     record_date: date
@@ -28,6 +29,7 @@ class MoodCreate(MoodBase):
 
 class MoodUpdate(BaseModel):
     mood_level: int | None = Field(default=None, ge=1, le=10)
+    energy_level: int | None = Field(default=None, ge=1, le=10)
     mood_tags: list[str] | None = None
     note: str | None = None
     record_date: date | None = None
@@ -44,5 +46,6 @@ class MoodRead(MoodBase):
 class MoodTrendPoint(BaseModel):
     date: str
     mood_level: float
+    energy_level: float
     dominant_tag: str
 

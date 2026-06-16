@@ -12,6 +12,7 @@ interface Props {
 
 export function MoodSelector({ compact = false, onSubmit }: Props) {
   const [level, setLevel] = useState(7);
+  const [energy, setEnergy] = useState(6);
   const [tags, setTags] = useState<MoodTag[]>([MoodTag.CALM]);
   const [note, setNote] = useState('');
 
@@ -25,6 +26,11 @@ export function MoodSelector({ compact = false, onSubmit }: Props) {
         <strong>情绪等级 {level}</strong>
         <span className="muted"> · {MOOD_LEVEL_LABELS[level]}</span>
         <Slider min={1} max={10} value={level} onChange={setLevel} />
+      </div>
+      <div>
+        <strong>精力值 {energy}</strong>
+        <span className="muted"> · {energy <= 3 ? '疲惫' : energy <= 6 ? '一般' : '充沛'}</span>
+        <Slider min={1} max={10} value={energy} onChange={setEnergy} />
       </div>
       <div className="mood-tag-row">
         {Object.values(MoodTag).map((tag) => (
@@ -46,7 +52,7 @@ export function MoodSelector({ compact = false, onSubmit }: Props) {
       {!compact && <Input.TextArea rows={3} value={note} onChange={(event) => setNote(event.target.value)} placeholder="记录此刻的身体感受或触发事件" />}
       <Button
         type="primary"
-        onClick={() => onSubmit({ mood_level: level, mood_tags: tags, note, record_date: today() })}
+        onClick={() => onSubmit({ mood_level: level, energy_level: energy, mood_tags: tags, note, record_date: today() })}
       >
         记录心情
       </Button>

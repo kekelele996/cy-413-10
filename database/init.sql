@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS moods (
   id SERIAL PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   mood_level INTEGER NOT NULL CHECK (mood_level BETWEEN 1 AND 10),
+  energy_level INTEGER NOT NULL DEFAULT 5 CHECK (energy_level BETWEEN 1 AND 10),
   mood_tags TEXT[] NOT NULL DEFAULT '{}',
   note TEXT,
   record_date DATE NOT NULL DEFAULT CURRENT_DATE,
@@ -84,20 +85,20 @@ VALUES
   )
 ON CONFLICT DO NOTHING;
 
-INSERT INTO moods (user_id, mood_level, mood_tags, note, record_date)
-SELECT id, 7, ARRAY['calm', 'happy'], '晨间冥想后状态稳定。', CURRENT_DATE - INTERVAL '6 day' FROM users WHERE email = 'demo@mindgarden.example.com'
+INSERT INTO moods (user_id, mood_level, energy_level, mood_tags, note, record_date)
+SELECT id, 7, 8, ARRAY['calm', 'happy'], '晨间冥想后状态稳定。', CURRENT_DATE - INTERVAL '6 day' FROM users WHERE email = 'demo@mindgarden.example.com'
 UNION ALL
-SELECT id, 5, ARRAY['tired'], '连续会议后有些疲惫。', CURRENT_DATE - INTERVAL '5 day' FROM users WHERE email = 'demo@mindgarden.example.com'
+SELECT id, 5, 4, ARRAY['tired'], '连续会议后有些疲惫。', CURRENT_DATE - INTERVAL '5 day' FROM users WHERE email = 'demo@mindgarden.example.com'
 UNION ALL
-SELECT id, 6, ARRAY['calm'], '晚饭后散步，情绪恢复。', CURRENT_DATE - INTERVAL '4 day' FROM users WHERE email = 'demo@mindgarden.example.com'
+SELECT id, 6, 6, ARRAY['calm'], '晚饭后散步，情绪恢复。', CURRENT_DATE - INTERVAL '4 day' FROM users WHERE email = 'demo@mindgarden.example.com'
 UNION ALL
-SELECT id, 4, ARRAY['anxious'], '临近截止日期，担心进度。', CURRENT_DATE - INTERVAL '3 day' FROM users WHERE email = 'demo@mindgarden.example.com'
+SELECT id, 4, 5, ARRAY['anxious'], '临近截止日期，担心进度。', CURRENT_DATE - INTERVAL '3 day' FROM users WHERE email = 'demo@mindgarden.example.com'
 UNION ALL
-SELECT id, 8, ARRAY['happy'], '完成了重要任务。', CURRENT_DATE - INTERVAL '2 day' FROM users WHERE email = 'demo@mindgarden.example.com'
+SELECT id, 8, 9, ARRAY['happy'], '完成了重要任务。', CURRENT_DATE - INTERVAL '2 day' FROM users WHERE email = 'demo@mindgarden.example.com'
 UNION ALL
-SELECT id, 6, ARRAY['calm', 'tired'], '整体平稳，需要早点休息。', CURRENT_DATE - INTERVAL '1 day' FROM users WHERE email = 'demo@mindgarden.example.com'
+SELECT id, 6, 5, ARRAY['calm', 'tired'], '整体平稳，需要早点休息。', CURRENT_DATE - INTERVAL '1 day' FROM users WHERE email = 'demo@mindgarden.example.com'
 UNION ALL
-SELECT id, 7, ARRAY['happy', 'calm'], '今天想继续保持呼吸练习。', CURRENT_DATE FROM users WHERE email = 'demo@mindgarden.example.com';
+SELECT id, 7, 7, ARRAY['happy', 'calm'], '今天想继续保持呼吸练习。', CURRENT_DATE FROM users WHERE email = 'demo@mindgarden.example.com';
 
 INSERT INTO journals (user_id, title, content, mood_level, weather, is_private)
 SELECT id, '开始整理心情花园', '今天把近期压力写下来后，发现真正困扰我的其实是任务顺序，而不是任务数量。', 7, 'cloudy', true

@@ -11,12 +11,13 @@ interface Props {
 }
 
 export function MoodCard({ mood, footer }: Props) {
+  const energyLabel = mood.energy_level <= 3 ? '疲惫' : mood.energy_level <= 6 ? '一般' : '充沛';
   return (
     <article className="mood-card">
       <div className="mood-card-head">
         <div>
           <strong>{displayDate(mood.record_date)}</strong>
-          <div className="muted">等级 {mood.mood_level} · {MOOD_LEVEL_LABELS[mood.mood_level]}</div>
+          <div className="muted">心情 {mood.mood_level} · {MOOD_LEVEL_LABELS[mood.mood_level]} | 精力 {mood.energy_level} · {energyLabel}</div>
         </div>
         <div>
           {mood.mood_tags.map((tag) => (

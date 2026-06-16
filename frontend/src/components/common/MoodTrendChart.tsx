@@ -15,7 +15,12 @@ export function MoodTrendChart({ data }: Props) {
   const option = {
     color: colors,
     tooltip: { trigger: 'axis' },
-    grid: { left: 28, right: 18, top: 30, bottom: 28 },
+    legend: {
+      data: ['情绪等级', '精力值'],
+      top: 0,
+      textStyle: { color: 'var(--muted)' },
+    },
+    grid: { left: 28, right: 18, top: 40, bottom: 28 },
     xAxis: {
       type: 'category',
       data: data.map((item) => displayDate(item.date)),
@@ -38,9 +43,18 @@ export function MoodTrendChart({ data }: Props) {
         symbolSize: 9,
         data: data.map((item) => item.mood_level),
       },
+      {
+        name: '精力值',
+        type: 'line',
+        smooth: true,
+        symbolSize: 7,
+        lineStyle: { type: 'dashed', width: 2 },
+        itemStyle: { opacity: 0.8 },
+        data: data.map((item) => item.energy_level),
+      },
     ],
   };
 
-  return <ReactECharts option={option} style={{ height: 300 }} />;
+  return <ReactECharts option={option} style={{ height: 320 }} />;
 }
 

@@ -74,10 +74,11 @@ def mood_trend(db: Session, user: User) -> list[MoodTrendPoint]:
         grouped[format_date(mood.record_date)].append(mood)
     points: list[MoodTrendPoint] = []
     for day, day_moods in grouped.items():
-        avg = sum(item.mood_level for item in day_moods) / len(day_moods)
+        avg_mood = sum(item.mood_level for item in day_moods) / len(day_moods)
+        avg_energy = sum(item.energy_level for item in day_moods) / len(day_moods)
         tags = Counter(tag for item in day_moods for tag in item.mood_tags)
         dominant = tags.most_common(1)[0][0] if tags else "calm"
-        points.append(MoodTrendPoint(date=day, mood_level=round(avg, 2), dominant_tag=dominant))
+        points.append(MoodTrendPoint(date=day, mood_level=round(avg_mood, 2), energy_level=round(avg_energy, 2), dominant_tag=dominant))
     app_logger.info(LOG_TEMPLATES["MOOD_TREND"].format(user_id=user.id, mood_tags=[point.dominant_tag for point in points]))
     return points
 

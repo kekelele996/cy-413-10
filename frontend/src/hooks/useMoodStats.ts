@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import dayjs from 'dayjs';
 import { MoodTag } from '../constants/mood';
 import type { Mood } from '../types';
 
@@ -13,11 +14,16 @@ export function useMoodStats(moods: Mood[]) {
     }, {});
     const dominantTag = (Object.entries(tagCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || MoodTag.CALM) as MoodTag;
 
+    const weekStart = dayjs().startOf('week').add(1, 'day');
+    const weekMoods = moods.filter((mood) => dayjs(mood.record_date).isAfter(weekStart.subtract(1, 'day')));
+    const avgWeekEnergy = weekMoods.length ? weekMoods.reduce((sum, mood) => sum + mood.energy_level, 0) / weekMoods.length : 0;
+
     return {
       avgMood: Number(avg.toFixed(1)),
       total: moods.length,
       dominantTag,
       tagCounts,
+      avgWeekEnergy: Number(avgWeekEnergy.toFixed(1)),
     };
   }, [moods]);
 }

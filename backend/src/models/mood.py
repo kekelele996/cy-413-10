@@ -14,6 +14,7 @@ class Mood(Base):
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     mood_level: Mapped[int] = mapped_column(Integer, nullable=False)
+    energy_level: Mapped[int] = mapped_column(Integer, nullable=False, default=5)
     mood_tags: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, default=list)
     note: Mapped[str | None] = mapped_column(Text, nullable=True)
     record_date: Mapped[date] = mapped_column(Date, nullable=False)

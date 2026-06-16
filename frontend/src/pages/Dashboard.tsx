@@ -35,10 +35,10 @@ export function Dashboard() {
           <Statistic title="平均情绪" value={stats.avgMood} suffix="/ 10" />
         </div>
         <div className="panel">
-          <Statistic title="记录次数" value={stats.total} />
+          <Statistic title="本周平均精力" value={stats.avgWeekEnergy} suffix="/ 10" />
         </div>
         <div className="panel">
-          <Statistic title="主要标签" value={stats.dominantTag} />
+          <Statistic title="记录次数" value={stats.total} />
         </div>
       </section>
 
